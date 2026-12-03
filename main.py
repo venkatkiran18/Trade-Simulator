@@ -309,6 +309,7 @@ def auth_screen():
                 use_container_width=True
             )
 
+        
         if submitted:
 
             if password != confirm:
@@ -317,16 +318,26 @@ def auth_screen():
             else:
 
                 try:
-                    user = auth.register(email, password)
+                    auth.register(email, password)
 
-                    st.session_state.user = user
+                except auth.EmailConfirmationRequired:
+                    st.success(
+                        "Account created successfully!"
+                    )
 
-                    st.success("Account created successfully!")
-
-                    st.rerun()
+                    st.info(
+                        "Please check your email and click "
+                        "the confirmation link before logging in."
+                    )
 
                 except ValueError as exc:
                     st.error(str(exc))
+
+                except Exception as exc:
+                    st.error(
+                        f"Registration failed: {exc}"
+                    )
+
 
 
 # --------------------------------------------------
